@@ -1,27 +1,12 @@
 from ivy.std_api import *
-import lat_function as fct
-def on_cx_proc (agent, connected):
+import lat_data as data
+
+def null_cb(*a):
     pass
-def on_die_proc(agent,_id):
-    pass
-app_name="main_lateral"
-ivy_bus="127.255.255.255:2010"
-IvyInit(app_name,"[%s ready]",0,on_cx_proc,on_die_proc)
-IvyStart(ivy_bus)
 
-FCU_button=0
-def on_msg(agent, *larg):
-    global FCU_button
-    print("push")
-    if FCU_button==0:
-        IvySendMsg("FCUAP1 on")
-        FCU_button=1
-    else:
-        IvySendMsg("FCUAP1 off")
-        FCU_button=0
-
-IvyBindMsg(on_msg,r"FCUAP1 (\S+)")
-
+IvyInit("ModeLateral","Ready",0,null_cb,null_cb)
+IvyStart("127.255.255.255:2010")
+#IvyBindMsg(mode_managed,r'FCULateral Mode=Managed Val=(\S+)')
+IvyBindMsg(data.mode,r'FCULateral Mode=(\S+) Val=(\S+)')
+IvyBindMsg(data.reception_wp,r'Axe received x1=(\S+) y1=(\S+) x2=(\S+) y2=(\S+)')
 IvyMainLoop()
-
-
